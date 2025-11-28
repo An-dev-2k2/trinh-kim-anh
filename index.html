@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <input type="text" id="myInput" placeholder="Type something...">
+  <button>Click</button>
+</body>
+<script>
+  const input = document.getElementById('myInput');
+  const btn = document.querySelector('button');
+  const KEY = 'MLIcH9AECZpS2wSQSju4PcW3gGEOcvRM'
+  btn.addEventListener('click', async () => {
+    const value = input.value;
+    const params = new URLSearchParams({ 
+      text: value,
+      styleId: '261',
+      output: 'base64'
+    });
+    try {
+      const res = await fetch("https://api.textstudio.com/generate?" + params, {
+        method: "GET", // nếu bạn muốn GET thì đổi thành "GET"
+        headers: {
+          "Authorization": `Bearer ${KEY}`
+        },
+      });
+
+      const data = await res.json();
+      console.log("API response:", data);
+
+    } catch (err) {
+      console.error("Error:", err);
+    }
+  });
+</script>
+</html>
